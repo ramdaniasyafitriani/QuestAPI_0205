@@ -1,0 +1,10 @@
+package com.example.questapi1.repositori
+
+import com.example.questapi1.apiservice.ServiceApiSiswa
+import com.example.questapi1.modeldata.DataSiswa
+
+interface RepositoryDataSiswa {
+    suspend fun getDataSiswa() : List<DataSiswa>
+    suspend fun postDataSiswa(dataSiswa: DataSiswa) : retrofit2.Response
+    <Void>
+}
