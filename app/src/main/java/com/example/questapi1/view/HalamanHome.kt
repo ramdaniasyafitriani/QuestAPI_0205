@@ -85,3 +85,28 @@ fun HomeScreen(
         )
     }
 }
+
+@Composable
+fun HomeBody(
+    statusUiSiswa: StatusUiSiswa,
+    retryAction: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = modifier
+    ) {
+        when(statusUiSiswa) {
+            is StatusUiSiswa.Loading -> LoadingScreen()
+            is StatusUiSiswa.Success -> DataSiswa(
+                itemSiswa = statusUiSiswa.data,
+                onSiswaClick = {}
+            )
+            is StatusUiSiswa.Error -> ErrorScreen(
+                retryAction,
+                modifier.fillMaxSize()
+            )
+        }
+    }
+}
+
