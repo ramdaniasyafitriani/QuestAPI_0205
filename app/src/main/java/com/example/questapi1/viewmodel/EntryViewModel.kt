@@ -4,6 +4,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
+import com.example.questapi1.modeldata.DetailSiswa
+import com.example.questapi1.modeldata.UIStateSiswa
 import com.example.questapi1.modeldata.DataSiswa
 import com.example.questapi1.repositori.RepositoryDataSiswa
 import retrofit2.Response
@@ -12,6 +14,8 @@ class EntryViewModel(private val repositoryDataSiswa: RepositoryDataSiswa): View
     var uiStateSiswa by mutableStateOf(UIStateSiswa())
         private set
 
+    var errorMessage by mutableStateOf<String?>(null)
+        private set
     /* Fungsi untuk memvalidasi input */
     private fun validasiInput(uiState: DetailSiswa = uiStateSiswa
         .detailSiswa): Boolean {
@@ -22,6 +26,7 @@ class EntryViewModel(private val repositoryDataSiswa: RepositoryDataSiswa): View
     }
 
     fun updateUiState(detailSiswa: DetailSiswa) {
+        errorMessage = null
         uiStateSiswa =
             UIStateSiswa(detailSiswa = detailSiswa, isEntryValid =
                 validasiInput(detailSiswa))
