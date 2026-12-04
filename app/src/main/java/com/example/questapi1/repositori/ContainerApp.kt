@@ -37,7 +37,11 @@ class DefaultContainerApp : ContainerApp {
         "http://192.168.102.200/umyTI/"
     }
 
-
+    private val json = Json {
+        ignoreUnknownKeys = true
+        prettyPrint = true
+        isLenient = true
+    }
 
     private val retrofit: Retrofit = Retrofit.Builder()
         .baseUrl(baseurl)
