@@ -1,0 +1,77 @@
+package com.example.questapi1.viewmodel
+
+
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.questapi1.modeldata.DetailSiswa
+import com.example.questapi1.modeldata.UIStateSiswa
+import com.example.questapi1.modeldata.toDataSiswa
+import com.example.questapi1.modeldata.toUIStateSiswa
+import com.example.questapi1.repositori.RepositoryDataSiswa
+import com.example.questapi1.uicontroller.route.DestinasiEdit
+import kotlinx.coroutines.launch
+import retrofit2.Response
+
+class EditViewModel(
+    savedStateHandle: SavedStateHandle,
+    private val repositoryDataSiswa: RepositoryDataSiswa
+) : ViewModel() {
+
+    private val idSiswa: Int = checkNotNull(savedStateHandle[DestinasiEdit.itemIdArg])
+
+    var uiStateSiswa by mutableStateOf(UIStateSiswa())
+        private set
+
+    var errorMessage by mutableStateOf<String?>(null)
+        private set
+
+    init {
+        viewModelScope.launch {
+            try {
+                uiStateSiswa = repositoryDataSiswa.getSatuSiswa(idSiswa)
+                    .toUIStateSiswa(isEntryValid = true)
+                errorMessage = null
+            } catch (e: Exception) {
+                errorMessage = "Gagal memuat data: ${e.message}"
+            }
+        }
+    }
+
+    fun updateUiState(detailSiswa: DetailSiswa) {
+        errorMessage = null
+        uiStateSiswa = UIStateSiswa(
+            detailSiswa = detailSiswa,
+            isEntryValid = validasiInput(detailSiswa)
+        )
+    }
+
+    private fun validasiInput(uiState: DetailSiswa = uiStateSiswa.detailSiswa): Boolean {
+        return with(uiState) {
+            nama.isNotBlank() && alamat.isNotBlank() && telpon.isNotBlank()
+        }
+    }
+
+    suspend fun editSatuSiswa(): Boolean {
+        if (!validasiInput(uiStateSiswa.detailSiswa)) return false
+        return try {
+            val call: Response<Void> = repositoryDataSiswa.editSatuSiswa(
+                idSiswa,
+                uiStateSiswa.detailSiswa.toDataSiswa()
+            )
+            if (call.isSuccessful) {
+                errorMessage = null
+                true
+            } else {
+                errorMessage = "Gagal memperbarui data (HTTP ${call.code()})"
+                false
+            }
+        } catch (e: Exception) {
+            errorMessage = "Gagal terhubung ke server: ${e.message}"
+            false
+        }
+    }
+}
