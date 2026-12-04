@@ -60,4 +60,40 @@ fun DetailSiswaScreen(
         viewModel.getSatuSiswa()
     }
 
-    
+    val coroutineScope = rememberCoroutineScope()
+
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text(DestinasiDetail.titleRes) },
+                navigationIcon = {
+                    IconButton(onClick = navigateBack) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = stringResource(R.string.back)
+                        )
+                    }
+                }
+            )
+        },
+        modifier = modifier
+    ) { innerPadding ->
+        BodyDetailDataSiswa(
+            statusUIDetail = viewModel.statusUIDetail,
+            retryAction = { viewModel.getSatuSiswa() },
+            onEditClick = navigateToEditItem,
+            onDelete = {
+                coroutineScope.launch {
+                    val deleted = viewModel.hapusSatuSiswa()
+                    if (deleted) {
+                        navigateBack()
+                    }
+                }
+            },
+            modifier = Modifier
+                .padding(innerPadding)
+                .verticalScroll(rememberScrollState())
+                .fillMaxSize()
+        )
+    }
+}
