@@ -171,27 +171,27 @@ private fun BodyDetailDataSiswa(
     }
 }
 
-
 @Composable
-private fun DeleteConfirmationDialog(
-    onDeleteConfirm: () -> Unit,
-    onDeleteCancel: () -> Unit,
+fun DetailDataSiswa(
+    siswa: DataSiswa,
     modifier: Modifier = Modifier
 ) {
-    AlertDialog(
-        onDismissRequest = { /* Do nothing */ },
-        title = { Text(stringResource(R.string.attention)) },
-        text = { Text(stringResource(R.string.tanya)) },
+    Card(
         modifier = modifier,
-        dismissButton = {
-            TextButton(onClick = onDeleteCancel) {
-                Text(stringResource(R.string.no))
-            }
-        },
-        confirmButton = {
-            TextButton(onClick = onDeleteConfirm) {
-                Text(stringResource(R.string.yes))
-            }
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.primaryContainer,
+            contentColor = MaterialTheme.colorScheme.onPrimaryContainer
+        )
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            BarisDetailData(label = stringResource(R.string.nama1), isi = siswa.nama)
+            BarisDetailData(label = stringResource(R.string.Alamat), isi = siswa.alamat)
+            BarisDetailData(label = stringResource(R.string.telepon), isi = siswa.telpon)
         }
-    )
+    }
 }
