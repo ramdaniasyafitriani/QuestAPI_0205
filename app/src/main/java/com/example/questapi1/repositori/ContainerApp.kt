@@ -1,6 +1,7 @@
 package com.example.questapi1.repositori
 
 import android.app.Application
+import android.os.Build
 import com.example.questapi1.apiservice.ServiceApiSiswa
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
 import kotlinx.serialization.json.Json
@@ -16,7 +17,27 @@ interface ContainerApp {
 }
 
 class DefaultContainerApp : ContainerApp {
-    private val baseurl = "http://10.0.2.2/umyTI/"
+    private fun isEmulator(): Boolean {
+        return (Build.FINGERPRINT.startsWith("generic")
+                || Build.FINGERPRINT.startsWith("unknown")
+                || Build.MODEL.contains("google_sdk")
+                || Build.MODEL.contains("Emulator")
+                || Build.MODEL.contains("Android SDK built for x86")
+                || Build.MANUFACTURER.contains("Genymotion")
+                || (Build.BRAND.startsWith("generic") && Build.DEVICE.startsWith("generic"))
+                || "google_sdk" == Build.PRODUCT
+                || Build.HARDWARE.contains("goldfish")
+                || Build.HARDWARE.contains("ranchu"))
+    }
+
+    // Emulator otomatis memakai 10.0.2.2; HP fisik memakai IP Wi-Fi laptop saat ini
+    private val baseurl = if (isEmulator()) {
+        "http://10.0.2.2/umyTI/"
+    } else {
+        "http://192.168.102.200/umyTI/"
+    }
+
+
 
     private val retrofit: Retrofit = Retrofit.Builder()
         .baseUrl(baseurl)
