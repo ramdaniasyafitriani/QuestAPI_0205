@@ -19,4 +19,9 @@ import com.example.questapi1.view.HomeScreen
 fun PetaNavigasi(
     navController: NavHostController = rememberNavController(),
     modifier: Modifier = Modifier
-)
+) {
+    NavHost(
+        navController = navController,
+        startDestination = DestinasiHome.route,
+        modifier = modifier
+    ) 
